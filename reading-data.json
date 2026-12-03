@@ -1,7 +1,29 @@
 {
-  "updatedAt": "2026-12-02T10:02:58.799Z",
+  "updatedAt": "2026-12-03T07:53:30.991Z",
   "yearlyGoal": 24,
   "books": [
+    {
+      "id": "book_1796284408192",
+      "title": "동물농장",
+      "author": "조지 오웰",
+      "totalPages": 230,
+      "purchaseDate": "2026-12-02",
+      "iconId": "compass-book",
+      "readings": [
+        {
+          "round": 1,
+          "status": "reading",
+          "startDate": "2026-12-02",
+          "targetDate": "2026-12-09",
+          "endDate": "",
+          "currentPage": 20,
+          "memo": "",
+          "review": "",
+          "quotes": [],
+          "photos": []
+        }
+      ]
+    },
     {
       "id": "book_1795912920207",
       "title": "넛지 Nudge",
