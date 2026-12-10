@@ -24,6 +24,16 @@
             sans: ['"Gowun Dodum"', 'sans-serif'],
             title: ['"Jua"', 'sans-serif'],
           },
+          /* 전체 글자 크기 약 1pt(+1.5px) 일괄 확대 (PC·태블릿·모바일 반응형 자동 적용) */
+          fontSize: {
+            xs: ['13.5px', { lineHeight: '1.35' }],
+            sm: ['15.5px', { lineHeight: '1.4' }],
+            base: ['17.5px', { lineHeight: '1.45' }],
+            lg: ['19.5px', { lineHeight: '1.45' }],
+            xl: ['21.5px', { lineHeight: '1.4' }],
+            '2xl': ['25.5px', { lineHeight: '1.3' }],
+            '3xl': ['31.5px', { lineHeight: '1.25' }],
+          },
           colors: {
             cream: '#FFFDF9',
             warmBeige: '#F7F2E7',
@@ -114,11 +124,75 @@
       background-color: var(--bg-page) !important;
       color: var(--text-main) !important;
       font-family: 'Gowun Dodum', sans-serif;
+      font-size: 16.5px;
       -webkit-tap-highlight-color: transparent;
       transition: background-color 0.25s ease, color 0.25s ease;
     }
     .font-title { font-family: 'Jua', sans-serif; letter-spacing: 0.02em; }
 
+    /* ===== 작은 고정 글씨(9~11px)도 약 1pt(+1.5px) 일괄 확대 ===== */
+    .text-\[9px\] { font-size: 10.5px !important; }
+    .text-\[10px\] { font-size: 11.5px !important; }
+    .text-\[11px\] { font-size: 12.5px !important; }
+    @media (min-width: 640px) {
+      .sm\:text-xs { font-size: 13.5px !important; }
+    }
+    #calendarMonthTitle { min-width: 114px; }
+
+    /* ===== PC·태블릿·모바일 공통: 카드 및 섹션 사이 간격 촘촘하게 축소 ===== */
+    body > div.max-w-6xl {
+      padding-top: 0.625rem !important;
+      padding-bottom: 2rem !important;
+    }
+    header { margin-bottom: 0.5rem !important; }
+    header > div:first-child { margin-bottom: 0.375rem !important; }
+    nav { margin-bottom: 0.5rem !important; }
+
+    /* 모든 탭 내부 큰 박스들 사이의 세로 간격을 8px로 통일 */
+    section[id^="tabContent-"] > :not([hidden]) ~ :not([hidden]) {
+      margin-top: 0.5rem !important;
+    }
+    /* 읽고 있는 책 ↔ 올해 완독 권수, 통계 요약, 발췌, 책장 그리드 간격 축소 */
+    #tabContent-reading > .grid,
+    #tabContent-stats > .grid,
+    #notesArchiveContainer,
+    #bookshelfContainer.grid,
+    #statsCompletedListContainer.grid {
+      gap: 0.5rem !important;
+    }
+    #readingCardsContainer {
+      gap: 0.625rem !important;
+    }
+
+    /* ===== 책 미니 타일 글자 크기 확대 (내 책장 & 독서통계 공통) ===== */
+    .aspect-square {
+      min-height: 98px;
+      padding: 6px !important;
+    }
+    .aspect-square img {
+      width: 34px !important;
+      height: 34px !important;
+    }
+    .aspect-square p.font-title {
+      font-size: 12.5px !important;
+      line-height: 1.2 !important;
+      -webkit-line-clamp: 2 !important;
+    }
+    .aspect-square span {
+      font-size: 11px !important;
+    }
+
+    /* 좁은 스마트폰 화면에서 상단 5개 탭 글자 깨짐 방지 */
+    @media (max-width: 480px) {
+      nav .tab-btn {
+        flex-direction: column;
+        gap: 1px;
+        padding: 6px 2px !important;
+        font-size: 12px !important;
+      }
+    }
+
+    /* ===== 테마 카드·테두리 스타일 ===== */
     .bg-white, .bg-cream {
       background-color: var(--bg-card) !important;
       box-shadow: var(--shadow-card);
