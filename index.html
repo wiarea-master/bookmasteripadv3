@@ -43,65 +43,157 @@
   </script>
 
   <style>
+    /* ===== 5가지 테마 컬러 변수 ===== */
+    :root, [data-theme="classic"] {
+      --bg-page: #EAE6DF;
+      --bg-card: #FFFFFF;
+      --bg-sub: #F4F0E8;
+      --bg-nav: #DFD9CE;
+      --border-card: #C4BBA9;
+      --border-grid: #D5CEC0;
+      --text-main: #2A2420;
+      --text-sub: #5E554D;
+      --accent: #D95D39;
+      --accent-soft: #FDE8E1;
+      --shadow-card: 0 2px 8px rgba(42, 36, 32, 0.08);
+    }
+    [data-theme="navy"] {
+      --bg-page: #E2E8F0;
+      --bg-card: #FFFFFF;
+      --bg-sub: #F1F5F9;
+      --bg-nav: #CBD5E1;
+      --border-card: #94A3B8;
+      --border-grid: #CBD5E1;
+      --text-main: #0F172A;
+      --text-sub: #475569;
+      --accent: #2563EB;
+      --accent-soft: #DBEAFE;
+      --shadow-card: 0 2px 8px rgba(15, 23, 42, 0.08);
+    }
+    [data-theme="forest"] {
+      --bg-page: #E2ECE6;
+      --bg-card: #FFFFFF;
+      --bg-sub: #EFF6F1;
+      --bg-nav: #CBE0D3;
+      --border-card: #8EB39D;
+      --border-grid: #BDD4C6;
+      --text-main: #132A1E;
+      --text-sub: #3F5E4D;
+      --accent: #15803D;
+      --accent-soft: #DCFCE7;
+      --shadow-card: 0 2px 8px rgba(19, 42, 30, 0.08);
+    }
+    [data-theme="lavender"] {
+      --bg-page: #E8E5F2;
+      --bg-card: #FFFFFF;
+      --bg-sub: #F3F1FA;
+      --bg-nav: #D5CFE8;
+      --border-card: #A69CC9;
+      --border-grid: #CBC4E2;
+      --text-main: #231C38;
+      --text-sub: #584D75;
+      --accent: #7C3AED;
+      --accent-soft: #EDE9FE;
+      --shadow-card: 0 2px 8px rgba(35, 28, 56, 0.08);
+    }
+    [data-theme="dark"] {
+      --bg-page: #111827;
+      --bg-card: #1F2937;
+      --bg-sub: #293548;
+      --bg-nav: #0B1120;
+      --border-card: #4B5563;
+      --border-grid: #374151;
+      --text-main: #F3F4F6;
+      --text-sub: #9CA3AF;
+      --accent: #F87171;
+      --accent-soft: #3B2328;
+      --shadow-card: 0 3px 10px rgba(0, 0, 0, 0.4);
+    }
+
+    /* ===== 테마 전역 적용 및 선명도 강화 ===== */
     body {
-      background-color: #FFFDF9;
-      color: #4A3E35;
+      background-color: var(--bg-page) !important;
+      color: var(--text-main) !important;
       font-family: 'Gowun Dodum', sans-serif;
       -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
-    .font-title {
-      font-family: 'Jua', sans-serif;
-      letter-spacing: 0.02em;
+    .font-title { font-family: 'Jua', sans-serif; letter-spacing: 0.02em; }
+
+    /* 카드 & 모달 선명한 구분감 */
+    .bg-white, .bg-cream {
+      background-color: var(--bg-card) !important;
+      box-shadow: var(--shadow-card);
     }
+    .bg-warmBeige, .bg-warmBeige\/90, .bg-warmBeige\/70, .bg-warmBeige\/60, .bg-warmBeige\/55, .bg-warmBeige\/50, .bg-warmBeige\/40 {
+      background-color: var(--bg-sub) !important;
+    }
+    nav {
+      background-color: var(--bg-nav) !important;
+      border-color: var(--border-card) !important;
+    }
+
+    /* 흐릿한 노란 테두리 -> 선명한 테마 테두리로 일괄 보정 */
+    [class*="border-amber-200"], [class*="border-amber-300"] {
+      border-color: var(--border-card) !important;
+    }
+    [class*="border-amber-100"], [class*="divide-amber-200"] > * + * {
+      border-color: var(--border-grid) !important;
+    }
+
+    /* 텍스트 대비 강화 */
+    .text-cozyBrown { color: var(--text-main) !important; }
+    [data-theme="dark"] .text-gray-500,
+    [data-theme="dark"] .text-gray-600,
+    [data-theme="dark"] .text-amber-800\/70,
+    [data-theme="dark"] .text-amber-900\/70 { color: var(--text-sub) !important; }
+    [data-theme="dark"] input, [data-theme="dark"] select, [data-theme="dark"] textarea {
+      background-color: #111827 !important;
+      color: #F3F4F6 !important;
+      border-color: #4B5563 !important;
+    }
+
+    /* 포인트 컬러 동기화 */
+    .bg-accentCoral { background-color: var(--accent) !important; }
+    .text-accentCoral { color: var(--accent) !important; }
+    #motivationBanner {
+      background: var(--bg-card) !important;
+      border: 1.5px solid var(--border-card) !important;
+      border-left: 5px solid var(--accent) !important;
+    }
+
+    /* 캘린더 격자선 선명하게 */
+    #calendarWeeksContainer {
+      border: 1px solid var(--border-card);
+      border-radius: 0.75rem;
+      overflow: hidden;
+    }
+    #calendarWeeksContainer > div {
+      border-bottom: 1px solid var(--border-grid) !important;
+    }
+    #calendarWeeksContainer > div:last-child { border-bottom: none !important; }
+
+    /* 스크롤바 & 슬라이더 */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #F7F2E7; }
-    ::-webkit-scrollbar-thumb { background: #E2D5C1; border-radius: 9999px; }
+    ::-webkit-scrollbar-track { background: var(--bg-sub); }
+    ::-webkit-scrollbar-thumb { background: var(--border-card); border-radius: 9999px; }
     input[type="range"] {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 100%;
-      height: 10px;
-      background: #F3ECE1;
-      border-radius: 999px;
-      outline: none;
+      -webkit-appearance: none; appearance: none; width: 100%; height: 10px;
+      background: var(--bg-nav); border-radius: 999px; outline: none;
     }
     input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: #FF8787;
-      border: 3px solid #FFFFFF;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.18);
-      cursor: pointer;
-      transition: transform 0.15s ease;
+      -webkit-appearance: none; appearance: none; width: 24px; height: 24px;
+      border-radius: 50%; background: var(--accent); border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.22); cursor: pointer;
     }
-    input[type="range"]::-webkit-slider-thumb:active { transform: scale(1.15); }
     input[type="date"] {
-      -webkit-appearance: none;
-      appearance: none;
-      display: block;
-      width: 100%;
-      max-width: 100%;
-      min-width: 0;
-      box-sizing: border-box;
-      min-height: 34px;
+      -webkit-appearance: none; appearance: none; display: block;
+      width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; min-height: 34px;
     }
-    .cal-bar { transition: filter 0.15s ease, transform 0.1s ease; }
-    .cal-bar:hover { filter: brightness(0.95); }
-    .line-clamp-1 {
-      display: -webkit-box;
-      -webkit-line-clamp: 1;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-    .line-clamp-2 {
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
+    .cal-bar { transition: filter 0.15s ease; }
+    .cal-bar:hover { filter: brightness(0.93); }
+    .line-clamp-1 { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+    .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   </style>
 </head>
 <body class="min-h-screen pb-12 selection:bg-softCoral selection:text-cozyBrown">
@@ -479,6 +571,63 @@
     <!-- [탭 5] ⚙️ 관리·동기화 -->
     <!-- ========================================================== -->
     <section id="tabContent-settings" class="hidden space-y-5">
+      <!-- 🎨 화면 테마 & 컬러 톤 선택 -->
+      <div class="bg-white rounded-3xl p-5 border-2 border-amber-300/80 shadow-sm">
+        <div class="flex items-center gap-2 mb-3">
+          <span class="text-2xl">🎨</span>
+          <div>
+            <h2 class="font-title text-lg text-cozyBrown">화면 테마 · 컬러 톤 선택</h2>
+            <p class="text-xs text-gray-500">취향이나 기분에 따라 앱 전체의 색감과 대비를 바꿀 수 있습니다.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+          <button onclick="setAppTheme('classic')" id="themeBtn-classic"
+            class="theme-btn p-3 rounded-2xl border-2 text-left transition flex flex-col gap-1.5 bg-[#EAE6DF] text-[#2A2420] border-[#C4BBA9]">
+            <div class="flex items-center gap-1.5">
+              <span class="w-4 h-4 rounded-full bg-[#D95D39] border border-white shadow-xs"></span>
+              <span class="w-4 h-4 rounded-full bg-[#FFFFFF] border border-[#C4BBA9]"></span>
+            </div>
+            <span class="font-title text-sm">📚 클래식 서재</span>
+          </button>
+
+          <button onclick="setAppTheme('navy')" id="themeBtn-navy"
+            class="theme-btn p-3 rounded-2xl border-2 text-left transition flex flex-col gap-1.5 bg-[#E2E8F0] text-[#0F172A] border-[#94A3B8]">
+            <div class="flex items-center gap-1.5">
+              <span class="w-4 h-4 rounded-full bg-[#2563EB] border border-white shadow-xs"></span>
+              <span class="w-4 h-4 rounded-full bg-[#FFFFFF] border border-[#94A3B8]"></span>
+            </div>
+            <span class="font-title text-sm">🌊 모던 네이비</span>
+          </button>
+
+          <button onclick="setAppTheme('forest')" id="themeBtn-forest"
+            class="theme-btn p-3 rounded-2xl border-2 text-left transition flex flex-col gap-1.5 bg-[#E2ECE6] text-[#132A1E] border-[#8EB39D]">
+            <div class="flex items-center gap-1.5">
+              <span class="w-4 h-4 rounded-full bg-[#15803D] border border-white shadow-xs"></span>
+              <span class="w-4 h-4 rounded-full bg-[#FFFFFF] border border-[#8EB39D]"></span>
+            </div>
+            <span class="font-title text-sm">🌲 포레스트 그린</span>
+          </button>
+
+          <button onclick="setAppTheme('lavender')" id="themeBtn-lavender"
+            class="theme-btn p-3 rounded-2xl border-2 text-left transition flex flex-col gap-1.5 bg-[#E8E5F2] text-[#231C38] border-[#A69CC9]">
+            <div class="flex items-center gap-1.5">
+              <span class="w-4 h-4 rounded-full bg-[#7C3AED] border border-white shadow-xs"></span>
+              <span class="w-4 h-4 rounded-full bg-[#FFFFFF] border border-[#A69CC9]"></span>
+            </div>
+            <span class="font-title text-sm">🪻 라벤더 미스트</span>
+          </button>
+
+          <button onclick="setAppTheme('dark')" id="themeBtn-dark"
+            class="theme-btn p-3 rounded-2xl border-2 text-left transition flex flex-col gap-1.5 bg-[#111827] text-[#F3F4F6] border-[#4B5563]">
+            <div class="flex items-center gap-1.5">
+              <span class="w-4 h-4 rounded-full bg-[#F87171] border border-white shadow-xs"></span>
+              <span class="w-4 h-4 rounded-full bg-[#1F2937] border border-[#4B5563]"></span>
+            </div>
+            <span class="font-title text-sm">🌙 다크 서재</span>
+          </button>
+        </div>
+      </div>
       <div class="bg-white rounded-3xl p-5 border-2 border-amber-300/80 shadow-sm">
         <div class="flex items-center gap-2.5 mb-3">
           <span class="text-2xl">☁️</span>
@@ -2573,6 +2722,24 @@
 
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible') autoLoadFromGithub(false);
+    });
+    // ===== 테마 전환 및 자동 저장 =====
+    const STORAGE_KEY_THEME = 'quiet_reading_theme_v1';
+
+    function setAppTheme(themeId) {
+      document.documentElement.setAttribute('data-theme', themeId);
+      localStorage.setItem(STORAGE_KEY_THEME, themeId);
+      document.querySelectorAll('.theme-btn').forEach(btn => {
+        btn.classList.remove('ring-4', 'ring-offset-1', 'ring-blue-500', 'scale-[1.02]');
+      });
+      const active = document.getElementById(`themeBtn-${themeId}`);
+      if (active) active.classList.add('ring-4', 'ring-offset-1', 'ring-blue-500', 'scale-[1.02]');
+    }
+
+    // 앱 시작 시 저장된 테마 자동 적용
+    window.addEventListener('DOMContentLoaded', () => {
+      const savedTheme = localStorage.getItem(STORAGE_KEY_THEME) || 'classic';
+      setAppTheme(savedTheme);
     });
   </script>
 </body>
