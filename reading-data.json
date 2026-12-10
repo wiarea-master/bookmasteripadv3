@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T00:53:38.449Z",
+  "updatedAt": "2026-12-10T05:46:56.550Z",
   "yearlyGoal": 24,
   "books": [
     {
@@ -352,7 +352,7 @@
           "round": 1,
           "status": "reading",
           "startDate": "2026-11-07",
-          "targetDate": "2026-12-06",
+          "targetDate": "2026-12-20",
           "endDate": "",
           "currentPage": 447,
           "memo": "행동주의 심리학..",
