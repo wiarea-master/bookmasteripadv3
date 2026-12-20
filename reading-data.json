@@ -1,7 +1,29 @@
 {
-  "updatedAt": "2026-12-15T07:40:45.036Z",
+  "updatedAt": "2026-12-20T01:36:06.944Z",
   "yearlyGoal": 24,
   "books": [
+    {
+      "id": "book_1797730564835",
+      "title": "파우스트",
+      "author": "괴테",
+      "totalPages": 900,
+      "purchaseDate": "2026-12-20",
+      "iconId": "coral-book",
+      "readings": [
+        {
+          "round": 1,
+          "status": "reading",
+          "startDate": "2026-12-20",
+          "targetDate": "2027-01-03",
+          "endDate": "",
+          "currentPage": 60,
+          "memo": "",
+          "review": "",
+          "quotes": [],
+          "photos": []
+        }
+      ]
+    },
     {
       "id": "book_1796992844077",
       "title": "1억부터는 포트폴리오다",
