@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T01:37:12.785Z",
+  "updatedAt": "2026-12-20T01:37:29.989Z",
   "yearlyGoal": 24,
   "books": [
     {
@@ -62,7 +62,7 @@
           "round": 2,
           "status": "reading",
           "startDate": "2026-12-11",
-          "targetDate": "2026-12-20",
+          "targetDate": "2026-12-27",
           "endDate": "",
           "currentPage": 145,
           "memo": "",
